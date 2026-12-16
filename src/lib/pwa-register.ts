@@ -19,7 +19,9 @@ export function isPreviewHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
   const label = host.split(".")[0] ?? "";
   const lovableDomain =
-    host.endsWith(".lovable.app") || host.endsWith(".gpt-eng.com") || host.endsWith(".gptengineer.run");
+    host.endsWith(".lovable.app") ||
+    host.endsWith(".gpt-eng.com") ||
+    host.endsWith(".gptengineer.run");
   if (lovableDomain && /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/.test(label)) return true;
   if (lovableDomain && /^project--.+-dev$/.test(label)) return true;
   if (host === "lovableproject.com" || host.endsWith(".lovableproject.com")) return true;
@@ -48,9 +50,21 @@ async function unregisterAppWorkers() {
   );
 }
 
-async function savePagesForOffline(registration: ServiceWorkerRegistration) {
+export async function waitForOfflineControl() {
+  if (navigator.serviceWorker.controller) return;
+
+  // `ready` only means the worker is active. On the first visit, the page is not
+  // controlled until clientsClaim finishes; going offline before this event can
+  // therefore produce the browser's "no internet" page on the next navigation.
+  await new Promise<void>((resolve) => {
+    navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true });
+  });
+}
+
+export async function savePagesForOffline(registration: ServiceWorkerRegistration) {
   const cache = await caches.open(`workbox-runtime-${registration.scope}`);
-  for (const path of OFFLINE_PAGES) {
+  const pages = new Set([...OFFLINE_PAGES, window.location.pathname]);
+  for (const path of pages) {
     try {
       await cache.add(path);
     } catch {
@@ -73,6 +87,7 @@ export async function setupOffline() {
     }
     const registration = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
     await navigator.serviceWorker.ready;
+    await waitForOfflineControl();
     if (navigator.onLine) await savePagesForOffline(registration);
   } catch {
     // Offline support is optional: the site still works online.
