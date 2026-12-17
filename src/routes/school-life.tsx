@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { AppBand, PageHero, Section, SiteLayout } from "@/components/site/SiteLayout";
 import { pageHead } from "@/lib/school";
 
@@ -35,7 +34,6 @@ function SchoolLifePage() {
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((a) => (
             <li key={a.title} className="overflow-hidden rounded-xl border border-border bg-card">
-              <PhotoPlaceholder label={a.title} className="aspect-video rounded-none" />
               <div className="p-5">
                 <h3 className="text-xl font-bold text-primary">{a.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.text}</p>

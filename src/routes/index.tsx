@@ -13,7 +13,6 @@ import {
 
 import gatePhoto from "@/assets/school-gate.webp";
 import { OpenAppButton } from "@/components/site/OpenAppButton";
-import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { AppBand, Section, SiteLayout } from "@/components/site/SiteLayout";
 import { newsItems, pageHead, school } from "@/lib/school";
 
@@ -115,8 +114,7 @@ function Index() {
       </Section>
 
       <Section tone="soft">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
-          <PhotoPlaceholder label="Principal and school leadership" />
+        <div className="max-w-3xl">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-blue">Welcome</p>
             <h2 className="mt-2 text-3xl font-black text-primary sm:text-4xl">A school that aspires for excellence</h2>
@@ -142,7 +140,6 @@ function Index() {
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {newsItems.map((n) => (
             <li key={n.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-              <PhotoPlaceholder label={n.tag} className="aspect-video rounded-none" />
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">{n.tag}</p>
                 <h3 className="mt-2 text-xl font-bold text-foreground">{n.title}</h3>

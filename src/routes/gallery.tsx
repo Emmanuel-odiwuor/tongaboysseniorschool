@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import gatePhoto from "@/assets/school-gate.webp";
-import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { AppBand, PageHero, Section, SiteLayout } from "@/components/site/SiteLayout";
 import { pageHead } from "@/lib/school";
 
@@ -10,17 +9,6 @@ export const Route = createFileRoute("/gallery")({
     pageHead("Gallery", "Photo gallery of Tonga Boys Senior School in Suba, Homa Bay County, Kenya."),
   component: GalleryPage,
 });
-
-const comingSoon = [
-  "Administration block",
-  "Classrooms",
-  "Laboratory",
-  "Library",
-  "Dormitories",
-  "Dining hall",
-  "Sports field",
-  "Assembly",
-];
 
 function GalleryPage() {
   return (
@@ -45,11 +33,6 @@ function GalleryPage() {
               <figcaption className="mt-2 text-sm font-bold text-foreground">School gate</figcaption>
             </figure>
           </li>
-          {comingSoon.map((label) => (
-            <li key={label}>
-              <PhotoPlaceholder label={label} />
-            </li>
-          ))}
         </ul>
       </Section>
 

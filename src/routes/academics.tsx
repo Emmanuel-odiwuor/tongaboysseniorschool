@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PhotoPlaceholder } from "@/components/site/PhotoPlaceholder";
 import { AppBand, InfoCard, PageHero, Section, SiteLayout } from "@/components/site/SiteLayout";
 import { pageHead } from "@/lib/school";
 
@@ -43,11 +42,6 @@ function AcademicsPage() {
           <InfoCard title="Results">Students and linked parents see results by subject and term.</InfoCard>
           <InfoCard title="Homework and notes">Teachers share homework and notes with their classes.</InfoCard>
           <InfoCard title="Timetable and attendance">Class timetables and attendance in one place.</InfoCard>
-        </div>
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <PhotoPlaceholder label="Classroom" />
-          <PhotoPlaceholder label="Laboratory" />
-          <PhotoPlaceholder label="Library" />
         </div>
       </Section>
 
