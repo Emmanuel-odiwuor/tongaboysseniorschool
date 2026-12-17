@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as SchoolLifeRouteImport } from './routes/school-life'
+import { Route as ApiSchoolRouteImport } from './routes/api/school'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const SchoolLifeRoute = SchoolLifeRouteImport.update({
   path: '/school-life',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSchoolRoute = ApiSchoolRouteImport.update({
+  id: '/api/school',
+  path: '/api/school',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/school-life': typeof SchoolLifeRoute
+  '/api/school': typeof ApiSchoolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/school-life': typeof SchoolLifeRoute
+  '/api/school': typeof ApiSchoolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/news': typeof NewsRoute
   '/school-life': typeof SchoolLifeRoute
+  '/api/school': typeof ApiSchoolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/school-life'
+    | '/api/school'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/school-life'
+    | '/api/school'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/news'
     | '/school-life'
+    | '/api/school'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   NewsRoute: typeof NewsRoute
   SchoolLifeRoute: typeof SchoolLifeRoute
+  ApiSchoolRoute: typeof ApiSchoolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SchoolLifeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/school': {
+      id: '/api/school'
+      path: '/api/school'
+      fullPath: '/api/school'
+      preLoaderRoute: typeof ApiSchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   NewsRoute: NewsRoute,
   SchoolLifeRoute: SchoolLifeRoute,
+  ApiSchoolRoute: ApiSchoolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
